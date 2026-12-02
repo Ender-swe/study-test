@@ -3601,6 +3601,7 @@ const tests = [
 ];
 let current = 0;
 const $ = (id) => document.getElementById(id);
+const modulePicker = $("module");
 const saved = {};
 function esc(s) {
   return String(s).replace(
@@ -3647,7 +3648,8 @@ function choices(q, j, value) {
 }
 function show(i) {
   current = i;
-  $("module").value = String(i);
+  modulePicker.value = String(i);
+  $("next").disabled = modulePicker.selectedIndex === modulePicker.options.length - 1;
   let t = tests[i];
   $("title").textContent = t.title;
   $("questions").innerHTML = t.questions
@@ -3766,6 +3768,13 @@ $("reset").onclick = () => {
 tests
   .map((test, index) => ({ title: test.title, index }))
   .sort((a, b) => a.title.localeCompare(b.title))
-  .forEach(({ title, index }) => $("module").add(new Option(title, index)));
-$("module").addEventListener("change", (event) => show(Number(event.target.value)));
-show(0);
+  .forEach(({ title, index }) => modulePicker.add(new Option(title, index)));
+modulePicker.addEventListener("change", () => show(Number(modulePicker.value)));
+$("next").onclick = () => {
+  const nextOption = modulePicker.options[modulePicker.selectedIndex + 1];
+  if (nextOption) {
+    show(Number(nextOption.value));
+    $("title").focus();
+  }
+};
+show(Number(modulePicker.options[0].value));
