@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>EW-CBT Interactive Practice Tests</title>
+    <title>EWN-CBT Interactive Practice Tests</title>
     <style>
       :root {
         font-family: system-ui, sans-serif;
@@ -32,18 +32,22 @@
       .sub {
         color: #b3c2d5;
       }
-      .note {
-        border-left: 4px solid #e9b76b;
-        background: #263043;
-        padding: 12px 16px;
-        border-radius: 8px;
-        margin: 18px 0;
-      }
-      nav {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
+      .module-picker {
         margin: 22px 0;
+      }
+      .module-picker label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 700;
+      }
+      #module {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #52637a;
+        border-radius: 8px;
+        background: #1b293a;
+        color: inherit;
+        font: inherit;
       }
       button {
         cursor: pointer;
@@ -51,14 +55,6 @@
         border-radius: 10px;
         padding: 12px 16px;
         font-weight: 700;
-        background: #7abaff;
-        color: #091a2c;
-      }
-      nav button {
-        background: #273b55;
-        color: #eaf3ff;
-      }
-      nav button.active {
         background: #7abaff;
         color: #091a2c;
       }
@@ -71,6 +67,11 @@
       }
       h2 {
         margin: 20px 0 6px;
+      }
+      .choice img {
+        max-width: 100%;
+        max-height: 200px;
+        background: white;
       }
       .option {
         display: block;
@@ -143,20 +144,16 @@
   </head>
   <body>
     <main>
-      <h1>EW-CBT Interactive Tests</h1>
+      <h1>EWN-CBT Interactive Tests</h1>
       <p class="sub">
-        Six separate tests in one offline HTML page. Select a topic, answer the
-        questions, and grade your results.
+        24 module tests with 302 questions from the Atmos CBT answer key. Select
+        a topic, answer the questions, and grade your results.
       </p>
-      <p class="note">
-        <b>Source:</b> Six source transcriptions. Spelling and OCR errors have
-        been corrected; a few unclear source options are marked for review. The
-        source documents include some uncertain answer-key markings; those
-        questions are shown as ungraded rather than assigning an unsupported
-        correct answer. This is study material, not a substitute for current
-        operating procedures.
-      </p>
-      <nav id="tabs" aria-label="Choose test"></nav>
+      <button id="report" class="secondary">Generate report (PDF)</button>
+      <div class="module-picker">
+        <label for="module">Choose a practice test</label>
+        <select id="module"></select>
+      </div>
       <section>
         <h2 id="title"></h2>
         <p id="status" class="sub"></p>
@@ -169,6 +166,7 @@
         <p class="score" id="score" aria-live="polite"></p>
       </section>
     </main>
+    <script src="report.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
