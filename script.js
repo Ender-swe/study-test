@@ -3768,7 +3768,10 @@ $("reset").onclick = () => {
 tests
   .map((test, index) => ({ title: test.title, index }))
   .sort((a, b) => a.title.localeCompare(b.title))
-  .forEach(({ title, index }) => modulePicker.add(new Option(title, index)));
+  .forEach(({ title, index }, position) => {
+    const isFirst = position === 0;
+    modulePicker.add(new Option(title, index, isFirst, isFirst));
+  });
 modulePicker.addEventListener("change", () => show(Number(modulePicker.value)));
 $("next").onclick = () => {
   const nextOption = modulePicker.options[modulePicker.selectedIndex + 1];
@@ -3777,4 +3780,4 @@ $("next").onclick = () => {
     $("title").focus();
   }
 };
-show(Number(modulePicker.options[0].value));
+show(Number(modulePicker.value));
