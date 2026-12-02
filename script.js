@@ -3649,7 +3649,8 @@ function choices(q, j, value) {
 function show(i) {
   current = i;
   modulePicker.value = String(i);
-  $("next").disabled = modulePicker.selectedIndex === modulePicker.options.length - 1;
+  $("previous").hidden = modulePicker.selectedIndex === 0;
+  $("next").hidden = modulePicker.selectedIndex === modulePicker.options.length - 1;
   let t = tests[i];
   $("title").textContent = t.title;
   $("questions").innerHTML = t.questions
@@ -3773,11 +3774,13 @@ tests
     modulePicker.add(new Option(title, index, isFirst, isFirst));
   });
 modulePicker.addEventListener("change", () => show(Number(modulePicker.value)));
-$("next").onclick = () => {
-  const nextOption = modulePicker.options[modulePicker.selectedIndex + 1];
-  if (nextOption) {
-    show(Number(nextOption.value));
+function moveTest(offset) {
+  const option = modulePicker.options[modulePicker.selectedIndex + offset];
+  if (option) {
+    show(Number(option.value));
     $("title").focus();
   }
-};
+}
+$("previous").onclick = () => moveTest(-1);
+$("next").onclick = () => moveTest(1);
 show(Number(modulePicker.value));
